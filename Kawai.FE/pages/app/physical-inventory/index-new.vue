@@ -286,6 +286,9 @@ export default {
     errors: {},
   }),
   computed: {
+    dsIvtClosing: function () {
+      return useInventoryClosing();
+    },
     ds: function () {
       return usePhysicalInventory();
     },
@@ -314,14 +317,31 @@ export default {
         dt.Data.filter((a) => a.MenuID == "E08")[0]?.AllowUpdate || false;
     });
 
-    this.filter.period = new Date(
-      new Date().getFullYear(),
-      new Date().getMonth(),
-      1,
-    ).toISOString();
-
     this.filter.scanStatus = "ALL";
     this.filter.diffQty = true;
+
+    // Period diambil dari inventory closing (format "YYYY-MM")
+    const applyPeriod = () => {
+      const period = this.dsIvtClosing.getPeriod();
+      const [year, month] = (period || "").split("-").map(Number);
+
+      // fallback ke bulan berjalan jika period belum tersedia
+      const date =
+        year && month
+          ? new Date(year, month - 1, 1)
+          : new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+
+      this.filter.period = date.toISOString();
+    };
+
+    if (this.dsIvtClosing.data) {
+      applyPeriod();
+    } else {
+      this.dsIvtClosing
+        .load()
+        .then(applyPeriod)
+        .catch(applyPeriod);
+    }
   },
   methods: {
     onPageChange: function (page) {
