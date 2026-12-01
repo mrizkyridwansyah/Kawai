@@ -107,8 +107,24 @@ export default {
 
         await this.ds.processClosing();
 
+         // Hentikan timer progress
+        clearInterval(timer);
+        timer = null;
+
         // SUCCESS
         this.progress = 100;
+         // Tampilkan toast success
+        toastSuccess("Inventory closing has been completed");
+
+        // Tunggu sebentar agar progress 100% terlihat
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
+        // Reset progress
+        this.progress = 0;
+
+        // Reload period dan data terbaru
+        await this.ds.load();
+
       } catch (e) {
         // ❌ ERROR → stop progress
         this.progress = 0;
@@ -117,7 +133,7 @@ export default {
           e?.response?.data?.Message ||
           e?.response?.data?.error ||
           e?.message ||
-          "Closing gagal";
+          "Inventory Closing Failed";
 
         toastDanger(msg);
       } finally {
