@@ -45,13 +45,45 @@ public class InventoryReportController : HahaController
         var results = await _InventoryReportRepository.GetAll(parameter);
         if (results == null || !results.Any()) return NoContent();
 
+
+        var resultheader = results.FirstOrDefault();
+
         using var workbook = new XLWorkbook();
         var ws = workbook.Worksheets.Add("Data");
 
         int rowIdx = 1;
 
+        
+        // =========================
+        // REPORT HEADER
+        // =========================
+
+        ws.Cell(rowIdx, 1).Value = "INVENTORY REPORT";
+        ws.Range(rowIdx, 1, rowIdx, 14).Merge();
+        ws.Cell(rowIdx, 1).Style.Font.Bold = true;
+        ws.Cell(rowIdx, 1).Style.Font.FontSize = 16;
+        ws.Cell(rowIdx, 1).Style.Alignment.Horizontal = XLAlignmentHorizontalValues.Center;
+        ws.Cell(rowIdx, 1).Style.Alignment.Vertical = XLAlignmentVerticalValues.Center;
+        ws.Row(rowIdx).Height = 30;
+
+        ws.Range(rowIdx, 1, rowIdx, 14).Style.Fill.BackgroundColor = XLColor.NoColor;
+        ws.Range(rowIdx, 1, rowIdx, 14).Style.Font.FontColor = XLColor.Black;
+
+        rowIdx++;
+
+        ws.Cell(rowIdx, 1).Value = "Period";
+        ws.Cell(rowIdx, 2).Value = resultheader.Period ;
+        ws.Cell(rowIdx, 1).Style.Font.Bold = true;
+ 
+        rowIdx++;
+
+        ws.Cell(rowIdx, 1).Value = "Warehouse";
+        ws.Cell(rowIdx, 2).Value = resultheader.WarehouseCode + " - " +  resultheader.Warehouse;
+        ws.Cell(rowIdx, 1).Style.Font.Bold = true;
+        rowIdx++;
+
         List<string> headers = ["Warehouse", "Product Code", "Product Name",
-                "Pre Month", "Receipt", "Supply", "Loss / Reject","Current Stock (Include Allocation)","Allocation","Inventory" ,"Qty Before Palletizer ","Remarks","User"];
+                "Pre Month", "Receipt", "Supply", "Loss / Reject","Current Stock","Current Stock (Include Allocation)","Allocation","Inventory" ,"Qty Before Palletizer ","Remarks","User"];
         ExcelHelper.SetHeader(ws, rowIdx, headers);
 
         foreach (var result in results)
@@ -78,6 +110,8 @@ public class InventoryReportController : HahaController
             colIdx++;
             ExcelHelper.SetCell(row, colIdx, result.Current);
             colIdx++;
+            ExcelHelper.SetCell(row, colIdx, result.AllocationFull);
+            colIdx++;
             ExcelHelper.SetCell(row, colIdx, result.Allocation);
             colIdx++;
             ExcelHelper.SetCell(row, colIdx, result.Inventory);
@@ -93,7 +127,7 @@ public class InventoryReportController : HahaController
 
         ExcelHelper.AutofitColumns(ws, 1, headers.Count);
 
-        var range = ws.Range(1, 1, rowIdx, headers.Count);
+        var range = ws.Range(4, 1, rowIdx, headers.Count);
         ExcelHelper.SetBorders(range);
 
         using var ms = new MemoryStream();

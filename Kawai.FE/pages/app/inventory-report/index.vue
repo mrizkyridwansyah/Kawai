@@ -71,6 +71,7 @@
                 <th class="text-center">Receipt</th>
                 <th class="text-center">Supply</th>
                 <th class="text-center">Loss / Reject</th>
+                 <th class="text-center">Current Stock</th>
                 <th class="text-center">Current Stock (Include Allocation)</th>
                 <th class="text-center">Allocation</th>
                 <th class="text-center">Inventory</th>
@@ -95,6 +96,7 @@
                   {{ $func.formatMoney(item.LossReject) }}
                 </td>
                 <td class="text-end">{{ $func.formatMoney(item.Current) }}</td>
+                 <td class="text-end">{{ $func.formatMoney(item.AllocationFull) }}</td>
                 <td class="text-end">{{ $func.formatMoney(item.Allocation) }}</td>
                 <td class="text-end">
                   {{ $func.formatMoney(item.Inventory) }}
