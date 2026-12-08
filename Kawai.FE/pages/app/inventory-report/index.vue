@@ -70,10 +70,9 @@
                 <th class="text-center">Pre Month</th>
                 <th class="text-center">Receipt</th>
                 <th class="text-center">Supply</th>
-                <th class="text-center">Loss / Reject</th>
-                 <th class="text-center">Current Stock</th>
-                <th class="text-center">Current Stock (Include Allocation)</th>
-                <th class="text-center">Allocation</th>
+                 <th class="text-center">Current Stock (A)</th>
+                <th class="text-center">Allocation (B)</th>
+                <th class="text-center">Current Stock (Include Allocation) (C = A + B)</th>
                 <th class="text-center">Inventory</th>
                 <th class="text-center">Qty Sebelum Palletizer</th>
                 <th class="text-center">View Serial No</th>
@@ -92,12 +91,10 @@
                 <td class="text-end">{{ $func.formatMoney(item.PreMonth) }}</td>
                 <td class="text-end">{{ $func.formatMoney(item.Receipt) }}</td>
                 <td class="text-end">{{ $func.formatMoney(item.Supply) }}</td>
-                <td class="text-end">
-                  {{ $func.formatMoney(item.LossReject) }}
-                </td>
+               
                 <td class="text-end">{{ $func.formatMoney(item.Current) }}</td>
-                 <td class="text-end">{{ $func.formatMoney(item.AllocationFull) }}</td>
-                <td class="text-end">{{ $func.formatMoney(item.Allocation) }}</td>
+                 <td class="text-end">{{ $func.formatMoney(item.Allocation) }}</td>
+                <td class="text-end">{{ $func.formatMoney(item.AllocationFull) }}</td>
                 <td class="text-end">
                   {{ $func.formatMoney(item.Inventory) }}
                 </td>

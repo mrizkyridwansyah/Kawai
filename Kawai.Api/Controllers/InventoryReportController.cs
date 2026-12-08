@@ -83,7 +83,7 @@ public class InventoryReportController : HahaController
         rowIdx++;
 
         List<string> headers = ["Warehouse", "Product Code", "Product Name",
-                "Pre Month", "Receipt", "Supply", "Loss / Reject","Current Stock","Current Stock (Include Allocation)","Allocation","Inventory" ,"Qty Before Palletizer ","Remarks","User"];
+                "Pre Month", "Receipt", "Supply",  "Current Stock (A)","Allocation (B)","Current Stock (Include Allocation) (C = A + B)","Inventory" ,"Qty Before Palletizer ","Remarks","User"];
         ExcelHelper.SetHeader(ws, rowIdx, headers);
 
         foreach (var result in results)
@@ -106,13 +106,11 @@ public class InventoryReportController : HahaController
             colIdx++;
             ExcelHelper.SetCell(row, colIdx, result.Supply);
             colIdx++;
-            ExcelHelper.SetCell(row, colIdx, result.LossReject);
-            colIdx++;
             ExcelHelper.SetCell(row, colIdx, result.Current);
             colIdx++;
-            ExcelHelper.SetCell(row, colIdx, result.AllocationFull);
-            colIdx++;
             ExcelHelper.SetCell(row, colIdx, result.Allocation);
+            colIdx++;
+            ExcelHelper.SetCell(row, colIdx, result.AllocationFull);
             colIdx++;
             ExcelHelper.SetCell(row, colIdx, result.Inventory);
             colIdx++;
