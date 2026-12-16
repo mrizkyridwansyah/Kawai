@@ -231,13 +231,20 @@ export default {
   },
   methods: {
     isRowDisabled(item) {
-      // jika bukan tahun sekarang → disable semua
-      if (!this.isCurrentYear) return true;
+   const selectedYear = Number(this.filter.Year);
 
-      // disable bulan Januari s/d (bulan sekarang - 2)
-      if (item.Month <= this.currentMonth - 2) return true;
+    // Tahun di atas tahun sekarang: semua bisa diedit
+    if (selectedYear > this.currentYear) return false;
 
-      return false;
+    // Tahun di bawah tahun sekarang: semua disable
+    if (selectedYear < this.currentYear) return true;
+
+    // Tahun berjalan: disable bulan Januari s/d (bulan sekarang - 2)
+    if (item.Month <= this.currentMonth - 2) return true;
+
+    return false;
+
+      
     },
     onEndDateChange(item) {
       if (!item.EndDate) return;
